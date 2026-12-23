@@ -1,20 +1,17 @@
-import { createRouter as createTanStackRouter } from '@tanstack/solid-router'
-import { routeTree } from './routeTree.gen'
+import { createRouter } from '@tanstack/solid-router';
+import { NotFoundComponent } from './components/NotFoundComponent';
+import { routeTree } from './routeTree.gen';
 
-export function getRouter() {
-  const router = createTanStackRouter({
+/** One router per request on the server, one for the visit in the browser. */
+export const getRouter = () =>
+  createRouter({
     routeTree,
-
     scrollRestoration: true,
-    defaultPreload: 'intent',
-    defaultPreloadStaleTime: 0,
-  })
-
-  return router
-}
+    defaultNotFoundComponent: NotFoundComponent,
+  });
 
 declare module '@tanstack/solid-router' {
   interface Register {
-    router: ReturnType<typeof getRouter>
+    router: ReturnType<typeof getRouter>;
   }
 }

@@ -4,34 +4,42 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
-    "build": "vite build",
+    "build": "vite build && tsc --noEmit --project tsconfig.json",
     "start": "node .output/server/index.mjs",
-    "preview": "vite preview",
-    "test": "vitest run"
+    "serve": "vite preview",
+    "typecheck": "tsc --noEmit --project tsconfig.json",
+    "start:live": "intlayer live 3001:4173 --with 'vite preview --port 4173 --strictPort'",
+    "start:editor": "intlayer-editor start -e development --with 'vite dev --port 3000'",
+    "intlayer:build": "intlayer build",
+    "db:push": "bun db/push.ts",
+    "db:seed": "bun db/seed.ts"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@tanstack/router-plugin": "^1.168.42",
-    "@tanstack/solid-router": "^1.170.38",
-    "@tanstack/solid-router-devtools": "^1.167.2",
-    "@tanstack/solid-router-ssr-query": "^1.167.3",
-    "@tanstack/solid-start": "^1.168.57",
-    "intlayer": "latest",
-    "solid-intlayer": "latest",
-    "solid-js": "^1.9.16",
-    "tailwindcss": "^4.3.3"
+    "@intlayer/analytics": "canary",
+    "@intlayer/core": "canary",
+    "@intlayer/db": "canary",
+    "@intlayer/i18next": "canary",
+    "@solidjs/web": "2.0.5",
+    "@tanstack/solid-router": "2.0.0-rc.12",
+    "@tanstack/solid-start": "2.0.0-rc.12",
+    "i18next": "27.2.16",
+    "intlayer": "canary",
+    "shiki": "4.8.2",
+    "solid-intlayer": "canary",
+    "solid-js": "2.0.5",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@tanstack/devtools-vite": "^0.8.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.3",
-    "vite-intlayer": "latest",
-    "vite-plugin-solid": "^2.11.14"
+    "@intlayer/ai": "canary",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "^26",
+    "intlayer-editor": "canary",
+    "nitro": "latest",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vite-intlayer": "canary"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
-  }
+  "version": "0.0.0"
 }
