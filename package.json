@@ -16,31 +16,31 @@
     "db:seed": "bun db/seed.ts"
   },
   "dependencies": {
-    "@intlayer/analytics": "canary",
-    "@intlayer/core": "canary",
-    "@intlayer/db": "canary",
-    "@intlayer/i18next": "canary",
+    "@intlayer/analytics": "latest",
+    "@intlayer/core": "latest",
+    "@intlayer/db": "latest",
+    "@intlayer/i18next": "latest",
     "@solidjs/web": "2.0.5",
     "@tanstack/solid-router": "2.0.0-rc.12",
     "@tanstack/solid-start": "2.0.0-rc.12",
     "i18next": "27.2.16",
-    "intlayer": "canary",
+    "intlayer": "latest",
     "shiki": "4.8.2",
-    "solid-intlayer": "canary",
+    "solid-intlayer": "latest",
     "solid-js": "2.0.5",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@intlayer/ai": "canary",
+    "@intlayer/ai": "latest",
     "@solidjs/vite-plugin": "3.0.1",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "^26",
-    "intlayer-editor": "canary",
+    "intlayer-editor": "latest",
     "nitro": "latest",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.5",
-    "vite-intlayer": "canary"
+    "vite-intlayer": "latest"
   },
   "version": "0.0.0"
 }
