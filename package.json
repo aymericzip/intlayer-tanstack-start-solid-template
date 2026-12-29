@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "build": "vite build && tsc --noEmit --project tsconfig.json",
+    "build:static": "npm run build && node scripts/exportStaticSite.mjs --copy .output/public -- node .output/server/index.mjs",
     "start": "node .output/server/index.mjs",
     "serve": "vite preview",
     "typecheck": "tsc --noEmit --project tsconfig.json",
